@@ -6,12 +6,26 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Arquitectura](https://img.shields.io/badge/arquitectura-hexagonal-informational)
 
+[![HU-09 tests](https://github.com/gustavoffc/desarrollo-de-software-2026/actions/workflows/hu-09.yml/badge.svg)](https://github.com/gustavoffc/desarrollo-de-software-2026/actions/workflows/hu-09.yml)
+
+> **In English:** an urban mobility platform built as microservices by a whole university course. My team owned the
+> drivers and vehicles service, in **Java 21 and Spring Boot** with hexagonal architecture. I built the feature that
+> decides whether a driver is cleared to work and explains every reason when they are not. Its core runs on its own in
+> [`hu-09/`](hu-09/).
+
+| Our service, as a team | |
+|---|---|
+| **518** tests | unit, integration, security and architecture rules (ArchUnit) |
+| **84** routes | REST API with OpenAPI contract, plus web screens |
+| **12** migrations | versioned database with Flyway and PostgreSQL |
+| Around it | events with RabbitMQ, sign-in with Keycloak, metrics with OpenTelemetry, CI and Docker images |
+
 Lo que hice en la materia: mi parte del **TPI**, una plataforma de movilidad urbana en microservicios que
 construyó todo el curso, y el **trabajo de investigación sobre idempotencia y control de concurrencia** (Grupo 2).
 
 ## 1 · TPI: módulo M3, Conductores y Vehículos
 
-El curso desarrolló una plataforma de movilidad dividida en módulos (M1…M5) que se integran por APIs y eventos.
+El curso desarrolló una plataforma de movilidad dividida en módulos (M1…M6) que se integran por APIs y eventos.
 Nuestro grupo tuvo a cargo el **M3**: alta y habilitación de conductores, sus documentos y sus vehículos.
 
 - **Repositorio del curso:** [FRRe-DS/2026-02-TPI](https://github.com/FRRe-DS/2026-02-TPI) (mi fork: [gustavoffc/2026-02-TPI](https://github.com/gustavoffc/2026-02-TPI))
@@ -28,7 +42,10 @@ aptitud de uno o de varios conductores a la vez. La regla de negocio vive en el 
 | Aplicación | puerto de entrada `CheckDriverAptitudeUseCase` y [`CheckDriverAptitudeService`](https://github.com/FRRe-DS/2026-02-TPI/blob/main/src/main/java/ar/edu/utn/frre/m3/application/usecase/CheckDriverAptitudeService.java): controla que un conductor solo consulte su propia aptitud y usa un `ClockPort` para que las fechas sean testeables |
 | Adaptadores | [`DriverEligibilityAdapter`](https://github.com/FRRe-DS/2026-02-TPI/blob/main/src/main/java/ar/edu/utn/frre/m3/adapter/persistence/DriverEligibilityAdapter.java) (JPA → snapshots de dominio), [`IntegrationController`](https://github.com/FRRe-DS/2026-02-TPI/blob/main/src/main/java/ar/edu/utn/frre/m3/adapter/rest/IntegrationController.java) (REST individual y por lotes para otros módulos) y [`QualificationWebController`](https://github.com/FRRe-DS/2026-02-TPI/blob/main/src/main/java/ar/edu/utn/frre/m3/adapter/web/QualificationWebController.java) (vista Thymeleaf) |
 
-**31 tests** (unitarios del dominio, del caso de uso y de los controladores con MockMvc), todos en verde:
+El núcleo de la HU-09 está en [`hu-09/`](hu-09/) como proyecto independiente: Java puro, sin Spring ni base de datos,
+con sus 16 pruebas de dominio y de caso de uso (`mvn -f hu-09/pom.xml test`).
+
+En el servicio completo son **31 tests** (unitarios del dominio, del caso de uso y de los controladores con MockMvc), todos en verde:
 
 ```bash
 git clone https://github.com/FRRe-DS/2026-02-TPI && cd 2026-02-TPI

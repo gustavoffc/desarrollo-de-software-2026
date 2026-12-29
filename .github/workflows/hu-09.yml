@@ -1,0 +1,20 @@
+name: HU-09 tests
+on:
+  push:
+    paths: ["hu-09/**", ".github/workflows/hu-09.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: hu-09/pom.xml
+      - run: mvn -B -f hu-09/pom.xml test
